@@ -1,0 +1,20 @@
+cff-version: 1.2.0
+message: "If you use or reference these Lean 4 formalizations, please cite this release."
+title: "Formalizing Asymmetric Chen–Goldbach and Shifted Twin-Prime Theorems in Lean 4: Conditional (1 ± (1 + ε)) under Elliott–Halberstam and Unconditional (1 ± 1.88) via Pure Bombieri–Vinogradov"
+type: software
+authors:
+  - alias: muxkin
+    name: keqing
+    email: muxkin@foxmail.com
+version: 1.0.0
+date-released: "2026-12-11"
+license: Apache-2.0
+repository-code: "https://github.com/muxkin/goldbach-asymmetric-eh-bv188-lean4"
+keywords:
+  - Goldbach conjecture
+  - twin prime conjecture
+  - Elliott-Halberstam conjecture
+  - Bombieri-Vinogradov theorem
+  - Chen's theorem
+  - Lean 4
+  - Mathlib

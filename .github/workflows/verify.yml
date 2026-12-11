@@ -1,0 +1,46 @@
+name: Lean 4.36.0 Kernel & Axiom Verification
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    name: Build & Audit Axioms (Lean v4.36.0)
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+
+      - name: Restore elan and Mathlib .olean cache
+        uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.2.0
+        with:
+          path: |
+            ~/.elan
+            .lake
+          key: lean-v4.36.0-${{ runner.os }}-${{ hashFiles('lean-toolchain', 'lakefile.toml', 'lake-manifest.json') }}
+
+      - name: Install elan & download precompiled Mathlib cache
+        run: |
+          if [ ! -x "$HOME/.elan/bin/lake" ]; then
+            curl -sSf https://raw.githubusercontent.com/leanprover/elan/36ddaff586712bd1b667caf5ee2a55137eb5a89a/elan-init.sh | sh -s -- -y --default-toolchain none
+          fi
+          export PATH="$HOME/.elan/bin:$PATH"
+          lake --version
+          lake exe cache get
+
+      - name: Build all Lean 4 proofs
+        run: |
+          export PATH="$HOME/.elan/bin:$PATH"
+          lake build GoldbachAsymmetric
+
+      - name: Verify standard axioms only (0 sorry, 0 custom axioms)
+        run: |
+          export PATH="$HOME/.elan/bin:$PATH"
+          python3 scripts/verify_axioms.py

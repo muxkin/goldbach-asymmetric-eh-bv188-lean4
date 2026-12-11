@@ -1,0 +1,26 @@
+{
+  "title": "Formalizing Asymmetric Chen–Goldbach and Shifted Twin-Prime Theorems in Lean 4: Conditional (1 ± (1 + ε)) under Elliott–Halberstam and Unconditional (1 ± 1.88) via Pure Bombieri–Vinogradov",
+  "upload_type": "software",
+  "license": "Apache-2.0",
+  "creators": [
+    {
+      "name": "keqing",
+      "affiliation": "Open Conjecture Formalization Community (@muxkin)"
+    }
+  ],
+  "description": "<p>Zero-<code>sorry</code>, standard-axioms-only Lean 4.36.0 formalization of three new results in multiplicative sieve theory towards Goldbach's conjecture and the shifted twin-prime conjecture:</p><ol><li><strong>Arbitrary-precision asymmetric Goldbach and shifted twin primes under unweighted Elliott–Halberstam (<code>1 ± (1 + ε)</code>)</strong>: For every real <code>ε &gt; 0</code>, the standard unweighted Elliott–Halberstam conjecture implies that every sufficiently large even integer <code>N</code> has the form <code>N = p + P_2</code> and every nonzero even shift <code>2h</code> admits infinitely many primes <code>p</code> with <code>p + 2h = P_2</code>, where either <code>P_2</code> is prime or <code>P_2 = q_1 q_2</code> with <code>q_1 ≤ q_2^ε</code> (4,874 lines of Lean 4, bypassing weighted-EH quantifier pitfalls via exact Dickman–Buchstab delay-ODE duality).</li><li><strong>Unconditional asymmetric Goldbach and shifted twin primes <code>(1 ± 1.88)</code> from pure 1965 Bombieri–Vinogradov</strong>: Using only the classical unweighted Bombieri–Vinogradov level-of-distribution <code>1/2</code> (zero automorphic spectral assumptions), proves <code>N = p + P_2</code> and infinitely many <code>p + 2h = P_2</code> with <code>q_1 ≤ q_2^{0.88}</code> (and <code>0.887</code> with explicit quantitative lower bounds), establishing a new unconditional Lean 4 formalization record beyond prior <code>1 + 1.9</code> / <code>1 + 1.8938</code> formalizations and providing the first unconditional Lean 4 shifted twin-prime exponent below 2 (8,537 lines of Lean 4).</li><li><strong>Reusable 5-tier multi-mark rational Buchstab–Chen reduction &amp; exact Dickman–Buchstab duality</strong>: Pure-Mathlib kernel-audited multi-mark sieve tables and exact delay-differential identity <code>u_f(1/α) - I_{T_2}(β) - I_{T_3}(α, β) = ρ(1/β - 1) - ρ(1/α - 1) &gt; 0</code> (2,481 lines of Lean 4).</li></ol>",
+  "keywords": [
+    "Goldbach conjecture",
+    "twin prime conjecture",
+    "Chen's theorem",
+    "Elliott-Halberstam conjecture",
+    "Bombieri-Vinogradov theorem",
+    "linear sieve",
+    "Dickman function",
+    "Buchstab identity",
+    "Lean 4",
+    "Mathlib",
+    "formalized mathematics"
+  ],
+  "version": "v1.0.0"
+}
