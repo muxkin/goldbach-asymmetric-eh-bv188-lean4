@@ -4,6 +4,7 @@
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-green.svg)](./LICENSE)
 [![Verify Proofs](https://github.com/muxkin/goldbach-asymmetric-eh-bv188-lean4/actions/workflows/verify.yml/badge.svg)](https://github.com/muxkin/goldbach-asymmetric-eh-bv188-lean4/actions/workflows/verify.yml)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25094150.svg)](https://doi.org/10.5281/zenodo.25094150)
+[![Community Toolkit: PR #543 Merged](https://img.shields.io/badge/Community_Toolkit-PR_%23543_Merged-8957e5)](https://github.com/goldbach-proofs-resources/goldbach-grh-circle-toolkit/pull/543)
 
 This repository provides a **self-contained, zero-`sorry`, standard-axioms-only Lean 4.36.0 (`Mathlib` `fc4f59e5`) formalization** of three new results in multiplicative sieve theory towards **Goldbach's Conjecture ($1+1$)** and the **Shifted Twin-Prime Conjecture ($p + 2h = q$)**, accompanied by a self-contained manuscript in [`paper/`](./paper/).
 
@@ -26,6 +27,7 @@ Let $P_2(\eta)$ denote an integer that is either prime or a semiprime $q_1 q_2$ 
 - **Unconditional $(1 \pm 1.88)$ in Lean 4 vs. Dec 2026 automorphic preprints**:
   - *Among end-to-end Lean 4 formalizations*, $(1 + 1.88)$ surpasses the prior unconditional Lean 4 records $1 + 1.9$ and $1 + 1.8938$ (Wu 2008 formalization, ~621k lines) in 8,537 lines using *pure* 1965 Bombieri–Vinogradov alone (refuting recent claims that pure BV cannot breach $1 + 1.9$), while $(1 - 1.88)$ is the **first unconditional Lean 4 formalization of any exponent $a < 2$ for shifted twin primes**.
   - *In the unformalized paper+script literature*, December 2026 preprints combining Drappeau / Kim–Sarnak($7/64$) automorphic spectral dispersion with numerical Python optimization reach $1 + 1.699998$ (Guo et al., `arXiv:2612.04463`), $1 + 1.70845 / 1 - 1.67293$ (Zhu), and $1 - 1.67440$ (Wei). Those exponents rely on unformalized Kuznetsov–Deshouillers–Iwaniec spectral theory and are strictly separated from our pure-BV unconditional Lean 4 theorems.
+- **Official Community Toolkit Adoption**: The two pure-`Mathlib` foundational engines (`GoldbachCircleToolkit.DickmanBuchstabDualityKit` and `GoldbachCircleToolkit.AsymmetricMultiMarkSieveKit`, 437 kernel-replayed constants) have passed deterministic 6-gate cloud CI (`leanchecker` replay & axiom audit) and been **reviewed and merged into `main`** of [`goldbach-proofs-resources/goldbach-grh-circle-toolkit`](https://github.com/goldbach-proofs-resources/goldbach-grh-circle-toolkit/pull/543) ([PR #543](https://github.com/goldbach-proofs-resources/goldbach-grh-circle-toolkit/pull/543), commit [`e1ddcf6f5a`](https://github.com/goldbach-proofs-resources/goldbach-grh-circle-toolkit/commit/e1ddcf6f5ad9ce3e86f8999e02dbf3f69e870293)).
 
 ---
 
@@ -37,7 +39,7 @@ Let $P_2(\eta)$ denote an integer that is either prime or a semiprime $q_1 q_2$ 
    - 对任意实数 $\varepsilon > 0$，仅凭标准无权 `EH`（无需加权 `WEH`，彻底避开 `WEH` 逐模选取截断参数导致的量词反例陷阱，亦无需任何切换步骤），通过二阶 Buchstab 积分精确 Dickman 对消恒等式 $\rho(1/\beta - 1) - \rho(1/\alpha - 1) > 0$，一步同时证毕大偶数 $N = p + P_2(\varepsilon)$ 与任意非零偶移位 $p + 2h = P_2(\varepsilon)$（$q_1 \le q_2^\varepsilon$）的无穷多解与定量正密度下界。
 2. **100% 无条件纯 1965 Bombieri–Vinogradov 均值下的 $(1 \pm 1.88)$ 端到端形式化定理**（[`UnconditionalPureBVGoldbachAndTwin188.lean`](./GoldbachAsymmetric/UnconditionalPureBVGoldbachAndTwin188.lean)，8,537 行）：
    - **零自守谱假设**（仅用经典 `PrimeBV` $1/2$ 分布水平），利用调和 $1/s$ 网格 14 分箱（$\beta_{\mathrm{cut}} = 468/1000$）、51 行多标记有理线性筛表及有理二次 B 样条切换证书，在 Lean 4.36.0 内核中端到端证毕哥德巴赫 $(1 + 1.88)$ 与全体偶移位孪生 $(1 - 1.88)$。刷新了已有无条件 Lean 4 形式化纪录（`1 + 1.9` 与 62 万行的 `1 + 1.8938`），推翻了“纯 BV 无法突破 `1 + 1.9`”的断言，并填补了移位孪生素数 $a < 2$ 无条件形式化的空白。
-3. **纯 `Mathlib` 五档多标记筛法有理核验与精确 Dickman–Buchstab 延迟微分对偶库**（[`DickmanBuchstabExactDuality.lean`](./GoldbachAsymmetric/DickmanBuchstabExactDuality.lean) 626 行 + [`UnconditionalAsymmetricGoldbachAndTwinReduction.lean`](./GoldbachAsymmetric/UnconditionalAsymmetricGoldbachAndTwinReduction.lean) 1,855 行）。
+3. **纯 `Mathlib` 五档多标记筛法有理核验与精确 Dickman–Buchstab 延迟微分对偶库**（[`DickmanBuchstabExactDuality.lean`](./GoldbachAsymmetric/DickmanBuchstabExactDuality.lean) 626 行 + [`UnconditionalAsymmetricGoldbachAndTwinReduction.lean`](./GoldbachAsymmetric/UnconditionalAsymmetricGoldbachAndTwinReduction.lean) 1,855 行）—— 两个纯 `Mathlib` 引擎模块（`DickmanBuchstabDualityKit` 与 `AsymmetricMultiMarkSieveKit`）已通过云端六道确定性门禁与 `leanchecker` 内核重放审查，**正式合入社区官方工具库 [`goldbach-proofs-resources/goldbach-grh-circle-toolkit` 主干（PR #543）](https://github.com/goldbach-proofs-resources/goldbach-grh-circle-toolkit/pull/543)**。
 
 ---
 
