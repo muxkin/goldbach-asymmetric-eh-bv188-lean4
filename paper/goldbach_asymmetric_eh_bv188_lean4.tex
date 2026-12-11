@@ -7,10 +7,18 @@
 \usepackage{microtype}
 \usepackage{amsmath,amssymb,amsthm,mathtools}
 \usepackage{booktabs}
+\usepackage{tabularx}
 \usepackage{array}
+\usepackage{enumitem}
 \usepackage{listings}
 \usepackage{xcolor}
+\usepackage{xurl}
 \usepackage[colorlinks=true,linkcolor=blue!60!black,citecolor=blue!60!black,urlcolor=blue!60!black]{hyperref}
+
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+% Upright monospace macro that preserves upright kerning inside italic theorem environments
+\newcommand{\lean}[1]{\ifmmode\mathtt{#1}\else{\upshape\ttfamily #1}\fi}
 
 \definecolor{codebg}{RGB}{248,249,250}
 \definecolor{codeframe}{RGB}{215,220,225}
@@ -33,7 +41,10 @@
   frame=single,
   rulecolor=\color{codeframe},
   framesep=5pt,
+  xleftmargin=4pt,
+  xrightmargin=4pt,
   breaklines=true,
+  breakatwhitespace=false,
   columns=fullflexible,
   keepspaces=true,
   upquote=true,
@@ -80,12 +91,15 @@
 \newtheorem{definition}[theorem]{Definition}
 \newtheorem{remark}[theorem]{Remark}
 
-\title{\textbf{Formalizing Asymmetric Chen--Goldbach and Shifted Twin-Prime Theorems in Lean 4:\\[4pt]
+\setlength{\emergencystretch}{1.5em}
+
+\title{\textbf{Formalizing Asymmetric Chen--Goldbach and Shifted Twin-Prime Theorems in Lean~4:\\[4pt]
 \large Conditional $(1 \pm (1 + \varepsilon))$ under Elliott--Halberstam and Unconditional $(1 \pm 1.88)$ via Pure Bombieri--Vinogradov}}
 
-\author{keqing (\texttt{@muxkin})\\[3pt]
-\small Open Conjecture Formalization Community\\
-\small \texttt{muxkin@foxmail.com} \quad\textbullet\quad \url{https://github.com/muxkin/goldbach-asymmetric-eh-bv188-lean4}}
+\author{keqing (\lean{@muxkin})\\[3pt]
+\small Open Conjecture Formalization Community \quad\textbullet\quad \lean{muxkin@foxmail.com}\\[2pt]
+\small Code: \url{https://github.com/muxkin/goldbach-asymmetric-eh-bv188-lean4}\\
+\small Zenodo DOI: \href{https://doi.org/10.5281/zenodo.25094150}{\lean{10.5281/zenodo.25094150}}}
 
 \date{December 11, 2026}
 
@@ -94,13 +108,13 @@
 \maketitle
 
 \begin{abstract}
-Let $P_2(\eta)$ denote an integer that is either prime or a semiprime $q_1 q_2$ ($q_1, q_2$ prime) satisfying the asymmetric factor ratio bound $q_1 \le q_2^{\eta}$, interpolating continuously between Chen's theorem ($\eta = 1$, i.e.\ $1 \pm 2$) and the binary Goldbach and twin-prime conjectures ($\eta \to 0^+$, i.e.\ $1 \pm 1$). We present a complete, zero-\texttt{sorry} Lean~4.36.0 (\texttt{Mathlib}) formalization of three results in multiplicative sieve theory:
-\begin{enumerate}
+Let $P_2(\eta)$ denote an integer that is either prime or a semiprime $q_1 q_2$ ($q_1, q_2$ prime) satisfying the asymmetric factor ratio bound $q_1 \le q_2^{\eta}$, interpolating continuously between Chen's theorem ($\eta = 1$, i.e.\ $1 \pm 2$) and the binary Goldbach and twin-prime conjectures ($\eta \to 0^+$, i.e.\ $1 \pm 1$). We present a complete, zero-\lean{sorry} Lean~4.36.0 (\lean{Mathlib}) formalization of three results in multiplicative sieve theory:
+\begin{enumerate}[topsep=4pt,itemsep=3pt]
 \item \textbf{Arbitrary-precision asymmetric Goldbach and shifted twin primes under unweighted Elliott--Halberstam $(1 \pm (1 + \varepsilon))$}: Assuming only the standard unweighted Elliott--Halberstam conjecture $\mathrm{EH}(\vartheta)$ for all $\vartheta < 1$ (with no weighted $\mathrm{WEH}$ hypotheses and no Chen switching step), for every $\varepsilon > 0$ every sufficiently large even integer $N$ admits a representation $N = p + P_2(\varepsilon)$, and every nonzero even shift $2h$ ($h \ge 1$) admits infinitely many primes $p$ with $p + 2h = P_2(\varepsilon)$, with quantitative lower bounds asymptotic to $2\rho(1/\varepsilon)\,\mathfrak{S}\cdot X/(\log X)^2$.
 \item \textbf{Unconditional $(1 \pm 1.88)$ from pure 1965 Bombieri--Vinogradov}: Using \emph{only} the classical unweighted Bombieri--Vinogradov level of distribution $\vartheta = 1/2$ (with zero automorphic spectral inputs), every sufficiently large even $N$ satisfies $N = p + P_2(0.88)$ and every even shift $2h$ admits infinitely many primes $p$ with $p + 2h = P_2(0.88)$ (together with explicit quantitative lower bounds at exponent $0.887$). This improves upon prior unconditional Lean~4 formalizations ($1 + 1.9$ and $1 + 1.8938$), refutes recent heuristic assertions that pure Bombieri--Vinogradov cannot breach $1 + 1.9$, and provides the first unconditional Lean~4 formalization of any exponent $1 + \eta < 2$ for shifted twin primes.
-\item \textbf{Exact Dickman--Buchstab delay-ODE duality and five-tier multi-mark rational sieve reduction}: A pure-\texttt{Mathlib} formalization of the continuous delay-differential identity $\rho(u) = u_F(u+1) - u_f(u+1)$, closed-form two-stage Buchstab cancellation $u_f(1/\alpha) - I_{T_2}(\beta) - I_{T_3}(\alpha,\beta) = \rho(1/\beta - 1) - \rho(1/\alpha - 1) > 0$, and kernel-audited (\texttt{decide}) 0/1/2/3-mark rational Buchstab--Chen weight tables across five distribution regimes.
+\item \textbf{Exact Dickman--Buchstab delay-ODE duality and five-tier multi-mark rational sieve reduction}: A pure-\lean{Mathlib} formalization of the continuous delay-differential identity $\rho(u) = u_F(u+1) - u_f(u+1)$, closed-form two-stage Buchstab cancellation $u_f(1/\alpha) - I_{T_2}(\beta) - I_{T_3}(\alpha,\beta) = \rho(1/\beta - 1) - \rho(1/\alpha - 1) > 0$, and kernel-audited (\lean{decide}) 0/1/2/3-mark rational Buchstab--Chen weight tables across five distribution regimes.
 \end{enumerate}
-All $24$ headline theorems compile cleanly in Lean~4.36.0 and depend solely on the three standard axioms \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}.
+All $24$ headline theorems compile cleanly in Lean~4.36.0 and depend solely on the three standard axioms \{\lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}\}.
 
 \medskip\noindent
 \textbf{2020 Mathematics Subject Classification:} 11N36, 11P32, 68V20.\\
@@ -113,41 +127,42 @@ Chen's celebrated theorem~\cite{Chen1973} proves that every sufficiently large e
 \begin{equation}\label{eq:P2eta}
 P_2 \text{ is prime} \quad \text{or} \quad P_2 = q_1 q_2 \text{ with } q_1, q_2 \text{ prime and } q_1 \le q_2^{\eta}.
 \end{equation}
-In multiplicative sieve notation, a representation with condition~\eqref{eq:P2eta} is denoted $(1 + (1 + \eta))$ for binary Goldbach and $(1 - (1 + \eta))$ for shifted twin primes, since $\log P_2 / \log q_2 = 1 + \log q_1 / \log q_2 \le 1 + \eta$. As $\eta \to 0^+$, the permitted smaller prime factor $q_1$ is squeezed into an arbitrarily thin logarithmic window relative to $q_2$, isolating the exact parity-barrier limit achievable by non-switching and switching linear sieves.
+In multiplicative sieve notation, a representation satisfying~\eqref{eq:P2eta} is denoted $(1 + (1 + \eta))$ for binary Goldbach and $(1 - (1 + \eta))$ for shifted twin primes, since $\log P_2 / \log q_2 = 1 + \log q_1 / \log q_2 \le 1 + \eta$. As $\eta \to 0^+$, the permitted smaller prime factor $q_1$ is squeezed into an arbitrarily thin logarithmic window relative to $q_2$, isolating the exact parity-barrier limit achievable by non-switching and switching linear sieves.
 
-\begin{table}[t]
+\begin{table}[!htbp]
 \centering
-\small
+\footnotesize
+\setlength{\tabcolsep}{4pt}
 \caption{Comparison of asymmetric Chen--Goldbach $(1 + a)$ and shifted twin-prime $(1 - a)$ results ($a = 1 + \eta$), strictly distinguishing machine-checked Lean~4 formalizations from unformalized analytic preprints.}
 \label{tab:comparison}
-\begin{tabular}{@{}llllr@{}}
+\begin{tabularx}{\textwidth}{@{}Ylllr@{}}
 \toprule
-Result / Source & Regime & Analytic Input & Verification Status &Exponent $a$ \\
+Result / Source & Regime & Analytic Input & Verification Status & Exponent $a$ \\
 \midrule
-Chen (1973) / Platform baseline & Unconditional & Pure BV ($\vartheta = 1/2$) & Lean~4 verified & $1 \pm 2.000$ \\
-\texttt{subfish-zhou} (2026) & Unconditional & Pure BV / Wu08 adapt. & Lean~4 (\textasciitilde 621k LoC) & $1 + 1.8938$ \\
+Chen (1973) / Platform & Unconditional & Pure BV ($\vartheta = 1/2$) & Lean~4 verified & $1 \pm 2.000$ \\
+\lean{subfish-zhou} (2026) & Unconditional & Pure BV / Wu08 adapt. & Lean~4 ($\sim$621k LoC) & $1 + 1.8938$ \\
 \textbf{This work (Thms.~\ref{thm:bv-gb}--\ref{thm:bv-tw})} & \textbf{Unconditional} & \textbf{Pure 1965 BV ($\vartheta = 1/2$)} & \textbf{Lean~4 (8,537 LoC)} & $\mathbf{1 \pm 1.8800}$ \\
 \midrule
 \textbf{This work (Thms.~\ref{thm:eh-gb}--\ref{thm:eh-tw})} & \textbf{Conditional} & \textbf{Unweighted $\mathrm{EH}$ ($\vartheta < 1$)} & \textbf{Lean~4 (4,874 LoC)} & $\mathbf{1 \pm (1 + \varepsilon)}$ \\
 \midrule
-Wu (2008)~\cite{Wu2008} / Cai (2008)~\cite{Cai2008} & Unconditional & BFI + Fouvry--Grupp & Paper proof & $1 + 1.835$ \\
+Wu~\cite{Wu2008} / Cai~\cite{Cai2008} (2008) & Unconditional & BFI + Fouvry--Grupp & Paper proof & $1 + 1.835$ \\
 Guo et al.\ (Dec 2026)~\cite{Guo2026} & Unconditional & Drappeau + Kim--Sarnak & Paper + Python & $1 + 1.699998$ \\
 Zhu / Wei (Dec 2026)~\cite{Zhu2026,Wei2026} & Unconditional & Pascadi / Drappeau + KS & Paper + Python & $1 - 1.67293$ \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table}
 
 Recent progress on this problem has bifurcated along two distinct axes (summarized in Table~\ref{tab:comparison}):
-\begin{itemize}
-\item \textbf{Unformalized analytic + numerical optimization preprints}: Building on Fouvry--Grupp~\cite{FouvryGrupp1986}, Bombieri--Friedlander--Iwaniec~\cite{BFI1986}, Wu~\cite{Wu2008}, and Cai~\cite{Cai2008}, December~2026 preprints~\cite{Guo2026,Zhu2026,Wei2026} combine multi-step Buchstab--Harman decompositions with deep automorphic spectral dispersion bounds of Drappeau~\cite{Drappeau2017} and Pascadi~\cite{Pascadi2025} (depending on the Kim--Sarnak $7/64$ eigenvalue bound for $\mathrm{GL}_2$ cusp forms) and Python numerical integration scripts to obtain $1 + 1.699998$ and $1 - 1.67293$. Formalizing Kuznetsov trace formulas and Deshouillers--Iwaniec Kloosterman dispersion in a proof assistant remains far beyond current Mathlib infrastructure.
-\item \textbf{Kernel-verified Lean~4 formalizations}: On the Open Conjecture Formalization Platform (\texttt{goldbach.tech}), contributors formalized Chen's $1 + 2$ theorem, the BJS explicit linear sieve, shifted-prime Bombieri--Vinogradov ($\vartheta = 1/2$), and unconditional $1 + 1.9$ / $1 + 1.8938$ (adapted from Wu~\cite{Wu2008} in roughly $621{,}000$ lines of Lean~4), while leaving $1 - a$ for $a < 2$ open in Lean~4.
+\begin{itemize}[topsep=4pt,itemsep=3pt]
+\item \textbf{Unformalized analytic + numerical optimization preprints}: Building on Fouvry and Grupp~\cite{FouvryGrupp1986}, Bombieri, Friedlander, and Iwaniec~\cite{BFI1986}, Wu~\cite{Wu2008}, and Cai~\cite{Cai2008}, December~2026 preprints~\cite{Guo2026,Zhu2026,Wei2026} combine multi-step Buchstab--Harman decompositions with deep automorphic spectral dispersion bounds of Drappeau~\cite{Drappeau2017} and Pascadi~\cite{Pascadi2025} (depending on the Kim--Sarnak $7/64$ eigenvalue bound for $\mathrm{GL}_2$ cusp forms) and Python numerical integration scripts to obtain $1 + 1.699998$ and $1 - 1.67293$. Formalizing Kuznetsov trace formulas and Deshouillers--Iwaniec Kloosterman dispersion in a proof assistant remains far beyond current Mathlib infrastructure.
+\item \textbf{Kernel-verified Lean~4 formalizations}: On the Open Conjecture Formalization Platform (\lean{goldbach.tech}), contributors formalized Chen's $1 + 2$ theorem, the BJS explicit linear sieve, shifted-prime Bombieri--Vinogradov ($\vartheta = 1/2$), and unconditional $1 + 1.9$ / $1 + 1.8938$ (adapted from Wu~\cite{Wu2008} in roughly $621{,}000$ lines of Lean~4), while leaving $1 - a$ for $a < 2$ open in Lean~4.
 \end{itemize}
 
-In this paper and its accompanying Lean~4.36.0 repository, we close two major gaps in the formalization landscape and establish reusable pure-\texttt{Mathlib} sieve infrastructure:
-\begin{enumerate}
-\item Under the standard \emph{unweighted} Elliott--Halberstam conjecture (\texttt{StandardElliottHalberstam}), we give a self-contained $4{,}874$-line Lean~4 proof of $(1 + (1 + \varepsilon))$ and $(1 - (1 + \varepsilon))$ for every $\varepsilon > 0$ and every even shift $2h$ ($h \ge 1$). Crucially, our argument requires \emph{no} Chen switching and \emph{no} weighted Elliott--Halberstam ($\mathrm{WEH}$) hypothesis, thereby avoiding a subtle quantifier defect observed in literal $\mathrm{WEH}$ formulations where allowing the truncation threshold $y \le X$ to depend on the modulus $d$ admits elementary counterexamples.
+In this paper and its accompanying Lean~4.36.0 repository, we close two major gaps in the formalization landscape and establish reusable pure-\lean{Mathlib} sieve infrastructure:
+\begin{enumerate}[topsep=4pt,itemsep=3pt]
+\item Under the standard \emph{unweighted} Elliott--Halberstam conjecture (\lean{Standard\allowbreak Elliott\allowbreak Halberstam}), we give a self-contained $4{,}874$-line Lean~4 proof of $(1 + (1 + \varepsilon))$ and $(1 - (1 + \varepsilon))$ for every $\varepsilon > 0$ and every even shift $2h$ ($h \ge 1$). Crucially, our argument requires \emph{no} Chen switching and \emph{no} weighted Elliott--Halberstam ($\mathrm{WEH}$) hypothesis, thereby avoiding a subtle quantifier defect observed in literal $\mathrm{WEH}$ formulations where allowing the truncation threshold $y \le X$ to depend on the modulus $d$ admits elementary counterexamples.
 \item Unconditionally, using \emph{only} the classical 1965 Bombieri--Vinogradov theorem ($\vartheta = 1/2$, zero automorphic spectral hypotheses), we give an $8{,}537$-line Lean~4 proof of $(1 + 1.88)$ and $(1 - 1.88)$ (and quantitative $(1 \pm 1.887)$ lower bounds). By replacing coarse rectangle meshes with a $14$-bin harmonic $1/s$ discretization ($\beta_{\mathrm{cut}} = 468/1000$), a $51$-row multi-mark rational Buchstab--Chen sieve table, and a rational quadratic B-spline switching upper-bound certificate, we achieve a certified positive margin $\ge 28/1000$ inside Lean's kernel, improving the unconditional Lean~4 record and disproving informal claims that pure Bombieri--Vinogradov cannot surpass $1 + 1.9$.
-\item We isolate the analytic and combinatorial engines as standalone reusable modules: \texttt{DickmanBuchstabExactDuality.lean} ($626$ lines) and the pure-\texttt{Mathlib} $5$-tier rational certificate verifier \texttt{UnconditionalAsymmetricGoldbachAndTwinReduction.lean} ($1{,}855$ lines).
+\item We isolate the analytic and combinatorial engines as standalone reusable modules: \lean{Dickman\allowbreak Buchstab\allowbreak Exact\allowbreak Duality.lean} ($626$ lines) and the pure-\lean{Mathlib} five-tier rational certificate verifier \lean{Unconditional\allowbreak Asymmetric\allowbreak Goldbach\allowbreak And\allowbreak Twin\allowbreak Reduction.lean} ($1{,}855$ lines).
 \end{enumerate}
 
 \section{Exact Dickman--Buchstab Delay-ODE Duality}
@@ -162,9 +177,9 @@ the coupled Buchstab delay system $(s F(s))' = f(s-1)$, $(s f(s))' = F(s-1)$ for
 \]
 one recovers the continuous Dickman function $\rho$ directly from linear-sieve duality without passing through power-series approximations or numerical quadrature tables.
 
-\begin{theorem}[Formalized in \texttt{DickmanBuchstabExactDuality.lean}]\label{thm:dickman-duality}
-The function $\rho(u) = u_F(u+1) - u_f(u+1)$ satisfies:
-\begin{enumerate}
+\begin{theorem}[Exact Dickman--Buchstab Duality]\label{thm:dickman-duality}
+Formalized in \lean{Dickman\allowbreak Buchstab\allowbreak Exact\allowbreak Duality.lean}, the function $\rho(u) = u_F(u+1) - u_f(u+1)$ satisfies:
+\begin{enumerate}[topsep=4pt,itemsep=3pt]
 \item \textbf{Initial plateau and delay integral equation}: $\rho(u) = 1$ for $-1 < u \le 1$, and for all $1 \le b \le u$,
 \begin{equation}\label{eq:dickman-delay}
 \rho(u) - \rho(b) = -\int_b^u \frac{\rho(v - 1)}{v}\,dv.
@@ -173,13 +188,13 @@ The function $\rho(u) = u_F(u+1) - u_f(u+1)$ satisfies:
 \begin{equation}\label{eq:moving-window}
 u\,\rho(u) = \int_{u-1}^{u} \rho(t)\,dt.
 \end{equation}
-\item \textbf{Purely analytic positivity, strict monotonicity, and decay}: $\rho(u) > 0$ for all $u > -1$ (\texttt{dickmanRho\_pos}), $\rho$ is strictly decreasing on $[1, \infty)$ (\texttt{dickmanRho\_strictAntiOn}), and $\lim_{u \to \infty} \rho(u) = 0$ (\texttt{dickmanRho\_tendsto\_zero}).
+\item \textbf{Purely analytic positivity, strict monotonicity, and decay}: $\rho(u) > 0$ for all $u > -1$ (\lean{dickmanRho\_\allowbreak pos}), $\rho$ is strictly decreasing on $[1, \infty)$ (\lean{dickmanRho\_\allowbreak strictAntiOn}), and $\lim_{u \to \infty} \rho(u) = 0$ (\lean{dickmanRho\_\allowbreak tendsto\_\allowbreak zero}).
 \item \textbf{Exact three-term two-stage Buchstab cancellation}: For all real parameters $0 < \alpha < \min(\beta, 1/3)$ and $\beta \le 1/2$, set $\beta_3 \coloneqq \min(\beta, 1/3)$ and define the two-prime and three-prime upper-sieve integrals
 \begin{align*}
 I_{T_2}(\beta) &\coloneqq \int_{\beta}^{1/2} \frac{u_F((1 - u_1)/u_1)}{u_1(1 - u_1)}\,du_1,\\
 I_{T_3}(\alpha, \beta_3) &\coloneqq \int_{\alpha}^{\beta_3} \frac{1}{u_1} \left(\int_{u_1}^{(1 - u_1)/2} \frac{u_F((1 - u_1 - u_2)/u_2)}{u_2(1 - u_1 - u_2)}\,du_2\right) du_1.
 \end{align*}
-Then (\texttt{exact\_dickman\_buchstab\_general\_cancellation}):
+Then (\lean{exact\_\allowbreak dickman\_\allowbreak buchstab\_\allowbreak general\_\allowbreak cancellation}):
 \begin{equation}\label{eq:three-term-cancel}
 u_f(1/\alpha) - I_{T_2}(\beta) - I_{T_3}(\alpha, \beta_3) = \rho(1/\beta - 1) - \rho(1/\alpha - 1) > 0.
 \end{equation}
@@ -190,142 +205,150 @@ u_f(1/\alpha) - I_{T_2}(\beta) - I_{T_3}(\alpha, \beta_3) = \rho(1/\beta - 1) - 
 Differentiability of $u_F$ and $u_f$ on $(2, \infty)$ is proved from the Fundamental Theorem of Calculus applied to the stepwise integral equations, yielding $q_{\mathrm{norm}}'(s) = -q_{\mathrm{norm}}(s-1)/(s-1)$ for $s > 2$. Differentiating $(s - 1) q_{\mathrm{norm}}(s) - \int_{s-1}^s q_{\mathrm{norm}}(t)\,dt$ gives zero identically on $(2, \infty)$, proving~\eqref{eq:moving-window} from continuity at $s = 2$. Strict positivity $\rho(u) > 0$ is then proved by strong induction on $\lceil u \rceil$ using~\eqref{eq:moving-window} and compact extreme-value positivity on $[k-1, k]$, which in turn forces $\rho'(u) = -\rho(u-1)/u < 0$ on $(1, \infty)$. Since $u\rho(u) = \int_{u-1}^u \rho(t)\,dt \le \rho(u-1)$ for $u \ge 2$, $\rho(u) \le 1/\lfloor u \rfloor \to 0$. Finally, in~\eqref{eq:three-term-cancel}, the inner integral of $I_{T_3}$ is evaluated in closed form via the chain-rule antiderivative $\frac{d}{du_2}[-u_f((1 - u_1 - u_2)/u_2)] = \frac{1 - u_1}{u_2^2} \frac{u_F(w)}{w}$ ($w = (1 - u_1 - u_2)/u_2$). Because $u_f(1) = 0$ at the upper limit $u_2 = (1 - u_1)/2$, the inner integral collapses to $\frac{1}{1 - u_1} u_f((1 - 2u_1)/u_1)$, which combines with $I_{T_2}(\beta)$ via the outer antiderivative of $u_F((1 - u_1)/u_1)/(u_1(1 - u_1))$ to cancel $u_f(1/\alpha)$ and leave exactly $\rho(1/\beta - 1) - \rho(1/\alpha - 1) > 0$.
 \end{proof}
 
-Identity~\eqref{eq:three-term-cancel} is the key mechanism behind Theorem~\ref{thm:eh-gb}--\ref{thm:eh-tw}: for any fixed $\beta = \frac{\varepsilon}{1 + \varepsilon} \in (0, 1/2]$, we have $1/\beta - 1 = 1/\varepsilon$. Since $\lim_{\alpha \to 0^+} \rho(1/\alpha - 1) = 0$, choosing $\alpha > 0$ sufficiently small makes the net linear-sieve main term arbitrarily close to $\rho(1/\varepsilon) > 0$ \emph{without ever invoking Chen switching}.
+Identity~\eqref{eq:three-term-cancel} is the key mechanism behind Theorems~\ref{thm:eh-gb}--\ref{thm:eh-tw}: for any fixed $\beta = \frac{\varepsilon}{1 + \varepsilon} \in (0, 1/2]$, we have $1/\beta - 1 = 1/\varepsilon$. Since $\lim_{\alpha \to 0^+} \rho(1/\alpha - 1) = 0$, choosing $\alpha > 0$ sufficiently small makes the net linear-sieve main term arbitrarily close to $\rho(1/\varepsilon) > 0$ \emph{without ever invoking Chen switching}.
 
-\section{Conditional $(1 \pm (1 + \varepsilon))$ under Unweighted Elliott--Halberstam}
+\section{Conditional \texorpdfstring{$(1 \pm (1 + \varepsilon))$}{(1 +- (1 + epsilon))} under Unweighted Elliott--Halberstam}
 
-In \texttt{ElliottHalberstamGoldbachAndTwinOnePlusEps.lean}, we define the standard unweighted Elliott--Halberstam hypothesis directly over \texttt{Mathlib}'s prime predicate:
+In \lean{Elliott\allowbreak Halberstam\allowbreak Goldbach\allowbreak And\allowbreak Twin\allowbreak One\allowbreak Plus\allowbreak Eps.lean}, we define the standard unweighted Elliott--Halberstam hypothesis directly over \lean{Mathlib}'s prime predicate:
 
 \begin{lstlisting}
 def StandardElliottHalberstam : Prop :=
-  ∀ θ A : ℝ, 0 < θ → θ < 1 → 0 < A → ∃ C : ℝ, 0 < C ∧ ∀ X : ℕ, 3 ≤ X → ∀ a : ℕ → ℕ,
-    (∀ d : ℕ, 1 ≤ d → Nat.Coprime (a d) d) →
-    ∑ d ∈ Finset.Icc 1 ⌊(X : ℝ) ^ θ⌋₊,
-      |((((Finset.Icc 1 X).filter (fun p => Nat.Prime p ∧ p % d = a d % d)).card : ℝ) -
-        (((Finset.Icc 1 X).filter Nat.Prime).card : ℝ) / (Nat.totient d : ℝ))| ≤
-      C * (X : ℝ) / (Real.log (X : ℝ)) ^ A
+  ∀ θ A : ℝ, 0 < θ → θ < 1 → 0 < A → ∃ C : ℝ, 0 < C ∧
+    ∀ X : ℕ, 3 ≤ X → ∀ a : ℕ → ℕ,
+      (∀ d : ℕ, 1 ≤ d → Nat.Coprime (a d) d) →
+      ∑ d ∈ Finset.Icc 1 ⌊(X : ℝ) ^ θ⌋₊,
+        |((((Finset.Icc 1 X).filter
+            (fun p => Nat.Prime p ∧ p % d = a d % d)).card : ℝ) -
+          (((Finset.Icc 1 X).filter Nat.Prime).card : ℝ) /
+            (Nat.totient d : ℝ))| ≤
+        C * (X : ℝ) / (Real.log (X : ℝ)) ^ A
 \end{lstlisting}
 
 \begin{remark}[Avoidance of the literal $\mathrm{WEH}$ quantifier pitfall]
-In several weighted-sieve and Chen-switching formulations in the literature, one states a ``weighted Elliott--Halberstam'' hypothesis bounding $\sum_{d \le X^\vartheta} \max_{y \le X} |\sum_{n \le y, n \equiv a_d \pmod d} w(n) - \dots|$. If the inner $\max_{y \le X}$ (or per-modulus truncation parameter $y_d$) is permitted to vary freely with $d$ for indicator weights, choosing $y_d$ immediately after a congruence hit produces a non-cancelling $\sum_{d \le X^\vartheta} 1 = X^\vartheta$ discrepancy. Because our proof avoids Chen switching entirely, \texttt{StandardElliottHalberstam} fixes the global endpoint $X$ uniformly across all moduli $d \le X^\vartheta$ and applies only to the unweighted shifted-prime indicator.
+In several weighted-sieve and Chen-switching formulations in the literature, one states a ``weighted Elliott--Halberstam'' hypothesis bounding $\sum_{d \le X^\vartheta} \max_{y \le X} |\sum_{n \le y, n \equiv a_d \pmod d} w(n) - \dots|$. If the inner $\max_{y \le X}$ (or per-modulus truncation parameter $y_d$) is permitted to vary freely with $d$ for indicator weights, choosing $y_d$ immediately after a congruence hit produces a non-cancelling $\sum_{d \le X^\vartheta} 1 = X^\vartheta$ discrepancy. Because our proof avoids Chen switching entirely, \lean{Standard\allowbreak Elliott\allowbreak Halberstam} fixes the global endpoint $X$ uniformly across all moduli $d \le X^\vartheta$ and applies only to the unweighted shifted-prime indicator.
 \end{remark}
 
-For an integer $M \ge 1$, let the odd-prime singular-series factor be
+For an integer $M \ge 1$, define the odd-prime singular-series factor and full twin-prime singular series by
 \[
-\mathfrak{S}_{\mathrm{odd}}(M) \coloneqq \prod_{\substack{3 \le r \le M \\ r \text{ prime},\; r \mid M}} \frac{r - 1}{r - 2}
-\quad\Big(\text{encoded via } 2\,\texttt{singularFactor}\;M\;1 = 2 \prod_{p > 2} \Big(1 - \frac{1}{(p-1)^2}\Big) \mathfrak{S}_{\mathrm{odd}}(M)\Big).
+\mathfrak{S}_{\mathrm{odd}}(M) \coloneqq \prod_{\substack{3 \le r \le M \\ r \text{ prime},\; r \mid M}} \frac{r - 1}{r - 2},
+\qquad
+\mathfrak{S}(M) \coloneqq 2 \prod_{p > 2} \left(1 - \frac{1}{(p - 1)^2}\right) \mathfrak{S}_{\mathrm{odd}}(M),
 \]
+encoded in Lean~4 via $2 \cdot \lean{singularFactor}\;M\;1 > 0$. For $\eta > 0$, write $m \in \mathcal{P}_2(\eta)$ if $m$ is prime or $m = q_1 q_2$ with $q_1, q_2$ prime and $q_1 \le q_2^{\eta}$.
 
-\begin{theorem}[Conditional $(1 + (1 + \varepsilon))$ Binary Goldbach, \texttt{ElliottHalberstamGoldbachAndTwinOnePlusEps.lean}]\label{thm:eh-gb}
-Assume \texttt{StandardElliottHalberstam}. For every $\varepsilon > 0$ and $\eta > 0$, there exists $N_0 \ge 4$ such that for every even integer $N \ge N_0$,
+\begin{theorem}[Conditional $(1 + (1 + \varepsilon))$ Binary Goldbach]\label{thm:eh-gb}
+Assume \lean{Standard\allowbreak Elliott\allowbreak Halberstam} (in \lean{Elliott\allowbreak Halberstam\allowbreak Goldbach\allowbreak And\allowbreak Twin\allowbreak One\allowbreak Plus\allowbreak Eps.lean}). For every $\varepsilon > 0$ and $\eta > 0$, there exists $N_0 \ge 4$ such that for every even integer $N \ge N_0$,
 \[
-\#\Big\{p \in [2, N - 2] \;\Big|\; p \text{ prime},\; N - p \text{ prime or } N - p = q_1 q_2 \text{ with } q_1, q_2 \text{ prime and } q_1 \le q_2^{\varepsilon}\Big\}
-\;\ge\; (2\rho(1/\varepsilon) - \eta)\,\mathfrak{S}(N)\,\frac{N}{(\log N)^2},
+\#\big\{p \in [2, N - 2] \;\big|\; p \text{ prime and } N - p \in \mathcal{P}_2(\varepsilon)\big\}
+\;\ge\; (2\rho(1/\varepsilon) - \eta)\,\mathfrak{S}(N)\,\frac{N}{(\log N)^2}
 \]
-where $\mathfrak{S}(N) = 2\,\texttt{singularFactor}\;N\;1 > 0$. Consequently (\texttt{eh\_implies\_goldbach\_one\_plus\_one\_plus\_eps}), for every $\varepsilon > 0$, every sufficiently large even integer $N$ has the form $N = p + P_2(\varepsilon)$.
+(\lean{eh\_\allowbreak implies\_\allowbreak goldbach\_\allowbreak one\_\allowbreak plus\_\allowbreak one\_\allowbreak plus\_\allowbreak eps\_\allowbreak asymptotic}). Consequently, for every $\varepsilon > 0$, every sufficiently large even integer $N$ admits a representation $N = p + P_2(\varepsilon)$ (\lean{eh\_\allowbreak implies\_\allowbreak goldbach\_\allowbreak one\_\allowbreak plus\_\allowbreak one\_\allowbreak plus\_\allowbreak eps}).
 \end{theorem}
 
-\begin{theorem}[Conditional $(1 - (1 + \varepsilon))$ Shifted Twin Primes, \texttt{ElliottHalberstamGoldbachAndTwinOnePlusEps.lean}]\label{thm:eh-tw}
-Assume \texttt{StandardElliottHalberstam}. For every $\varepsilon > 0$, $\eta > 0$, and integer $h \ge 1$, there exists $X_0 \ge 4$ such that for every integer $X \ge X_0$,
+\begin{theorem}[Conditional $(1 - (1 + \varepsilon))$ Shifted Twin Primes]\label{thm:eh-tw}
+Assume \lean{Standard\allowbreak Elliott\allowbreak Halberstam} (in \lean{Elliott\allowbreak Halberstam\allowbreak Goldbach\allowbreak And\allowbreak Twin\allowbreak One\allowbreak Plus\allowbreak Eps.lean}). For every $\varepsilon > 0$, $\eta > 0$, and integer $h \ge 1$, there exists $X_0 \ge 4$ such that for every integer $X \ge X_0$,
 \[
-\#\Big\{p \in [2, X] \;\Big|\; p \text{ prime},\; p + 2h \text{ prime or } p + 2h = q_1 q_2 \text{ with } q_1, q_2 \text{ prime and } q_1 \le q_2^{\varepsilon}\Big\}
-\;\ge\; (2\rho(1/\varepsilon) - \eta)\,\mathfrak{S}(2h)\,\frac{X}{(\log X)^2}.
+\#\big\{p \in [2, X] \;\big|\; p \text{ prime and } p + 2h \in \mathcal{P}_2(\varepsilon)\big\}
+\;\ge\; (2\rho(1/\varepsilon) - \eta)\,\mathfrak{S}(2h)\,\frac{X}{(\log X)^2}
 \]
-Consequently (\texttt{eh\_implies\_shifted\_twin\_prime\_one\_minus\_one\_plus\_eps}), for every $\varepsilon > 0$ and every $h \ge 1$, there exist infinitely many primes $p$ such that $p + 2h = P_2(\varepsilon)$.
+(\lean{eh\_\allowbreak implies\_\allowbreak shifted\_\allowbreak twin\_\allowbreak prime\_\allowbreak one\_\allowbreak minus\_\allowbreak one\_\allowbreak plus\_\allowbreak eps\_\allowbreak asymptotic}). Consequently, for every $\varepsilon > 0$ and every $h \ge 1$, infinitely many primes $p$ satisfy $p + 2h \in \mathcal{P}_2(\varepsilon)$ (\lean{eh\_\allowbreak implies\_\allowbreak shifted\_\allowbreak twin\_\allowbreak prime\_\allowbreak one\_\allowbreak minus\_\allowbreak one\_\allowbreak plus\_\allowbreak eps}).
 \end{theorem}
 
 \begin{proof}[Architecture of the $4{,}248$-line Lean~4 proof]
-Given $\varepsilon > 0$, set $\beta = \min(\varepsilon / (1 + \varepsilon), 1/2)$ (or directly $\beta = \varepsilon / (1 + \varepsilon)$ for $\varepsilon \le 1$, handling $\varepsilon > 1$ by monotonicity $q_1 \le q_2^1 \le q_2^\varepsilon$). Choose $\alpha \in (0, \min(\beta, 1/3))$ small enough that $\rho(1/\alpha - 1) < \eta / 8$ (guaranteed by $\lim_{u \to \infty} \rho(u) = 0$), and pick $\vartheta \in (1 - \alpha/2, 1)$ so the BJS linear sieve runs at distribution level $D = X^{\vartheta}$ with rough sifting threshold $z = X^{\alpha}$. An $X^\alpha$-rough survivor $m = N - p$ (or $m = p + 2h$) has at most $\lfloor 1/\alpha \rfloor$ prime factors. Survivors with $\Omega(m) \ge 4$ do not exist when $\alpha > 1/4$, while for arbitrary $\alpha \to 0^+$ any survivor that fails condition~\eqref{eq:P2eta} either (i)~is non-squarefree ($O(X^{1 - \alpha/2})$ negligible), (ii)~is a semiprime $m = q_1 q_2$ with $X^{\beta} \le q_1 \le m^{1/2}$ (bounded via $I_{T_2}(\beta)$), or (iii)~has $\Omega(m) \ge 3$ with smallest two prime factors $X^\alpha \le p_1 < p_2 \le (m/p_1)^{1/2}$ (bounded by grouping $m = p_1 p_2 m'$ and applying the BJS upper linear sieve to $m'$ at scale $D / (p_1 p_2)$, whose Riemann sum converges to $I_{T_3}(\alpha, \beta_3)$). For every modulus $d \le D$, the shifted-prime remainder is discharged uniformly via \texttt{StandardElliottHalberstam} (using the generalized shift-$2h$ progression bijection $(p + 2h \equiv 0 \pmod d) \leftrightarrow (p \equiv -2h \pmod d)$ for $\gcd(d, 2h) = 1$). Subtracting the upper bounds (ii)--(iii) from the BJS lower linear-sieve main term $u_f(\vartheta / \alpha)$ and invoking Theorem~\ref{thm:dickman-duality}(4) as $\vartheta \to 1^-$ yields the positive asymptotic coefficient $2\rho(1/\varepsilon) - \eta > 0$.
+Given $\varepsilon > 0$, set $\beta = \varepsilon / (1 + \varepsilon)$ for $\varepsilon \le 1$ (handling $\varepsilon > 1$ by monotonicity $q_1 \le q_2^1 \le q_2^\varepsilon$). Choose $\alpha \in (0, \min(\beta, 1/3))$ small enough that $\rho(1/\alpha - 1) < \eta / 8$ (guaranteed by $\lim_{u \to \infty} \rho(u) = 0$), and pick $\vartheta \in (1 - \alpha/2, 1)$ so the BJS linear sieve runs at distribution level $D = X^{\vartheta}$ with rough sifting threshold $z = X^{\alpha}$. An $X^\alpha$-rough survivor $m = N - p$ (or $m = p + 2h$) has at most $\lfloor 1/\alpha \rfloor$ prime factors. Any survivor failing~\eqref{eq:P2eta} either (i)~is non-squarefree ($O(X^{1 - \alpha/2})$ negligible), (ii)~is a semiprime $m = q_1 q_2$ with $X^{\beta} \le q_1 \le m^{1/2}$ (bounded via $I_{T_2}(\beta)$), or (iii)~has $\Omega(m) \ge 3$ with smallest two prime factors $X^\alpha \le p_1 < p_2 \le (m/p_1)^{1/2}$ (bounded by grouping $m = p_1 p_2 m'$ and applying the BJS upper linear sieve to $m'$ at scale $D / (p_1 p_2)$, whose Riemann sum converges to $I_{T_3}(\alpha, \beta_3)$). For every modulus $d \le D$, the shifted-prime remainder is discharged uniformly via \lean{Standard\allowbreak Elliott\allowbreak Halberstam} (using the generalized shift-$2h$ progression bijection $(p + 2h \equiv 0 \pmod d) \leftrightarrow (p \equiv -2h \pmod d)$ for $\gcd(d, 2h) = 1$). Subtracting (ii)--(iii) from the BJS lower linear-sieve main term $u_f(\vartheta / \alpha)$ and invoking Theorem~\ref{thm:dickman-duality}(4) as $\vartheta \to 1^-$ yields the positive asymptotic coefficient $2\rho(1/\varepsilon) - \eta > 0$.
 \end{proof}
 
-\section{Unconditional $(1 \pm 1.88)$ from Pure 1965 Bombieri--Vinogradov}
+\section{Unconditional \texorpdfstring{$(1 \pm 1.88)$}{(1 +- 1.88)} from Pure 1965 Bombieri--Vinogradov}
 
 Unconditionally, only the Bombieri--Vinogradov level $\vartheta = 1/2 - \delta$ is available without invoking automorphic forms. For classical $1 + 2$ ($\beta = 1/3$, $\alpha = 1/10$ or $1/8$), a single three-prime switching integral $p_1 p_2 p_3$ suffices. As one lowers the asymmetric target $a = 1 + \eta$ below $1.90$, however, $\beta_{\mathrm{cut}} = \frac{\eta}{1 + \eta}$ drops below $0.4737$:
-\begin{enumerate}
+\begin{enumerate}[topsep=4pt,itemsep=3pt]
 \item Bad semiprimes $m = q_1 q_2$ with $\beta_{\mathrm{cut}} \le \frac{\log q_1}{\log X} \le \frac{1}{2}$ now persist and must be subtracted via Chen's role-reversal switching (sifting $N - q_1 q_2$ or $q_1 q_2 - 2h$ for primality by the upper linear sieve at level $D \approx X^{1/2}$).
 \item Coarse dyadic or uniform $\log$-boxes inflate the upper-sieve integrand $u_F(s)$ across $1/s$ curvature discontinuities, consuming the entire margin around $a \approx 1.90$.
 \end{enumerate}
 
-In \texttt{UnconditionalPureBVGoldbachAndTwin188.lean} ($8{,}537$ lines), we overcome both losses entirely within pure Bombieri--Vinogradov ($\vartheta = 1/2$) through three exact rational constructions checked inside Lean's kernel:
-\begin{itemize}
+In \lean{Unconditional\allowbreak PureBV\allowbreak Goldbach\allowbreak And\allowbreak Twin188.lean} ($8{,}537$ lines), we overcome both losses entirely within pure Bombieri--Vinogradov ($\vartheta = 1/2$) through three exact rational constructions checked inside Lean's kernel:
+\begin{itemize}[topsep=4pt,itemsep=3pt]
 \item \textbf{14-bin harmonic $1/s$ mesh}: With rough cutoff $\alpha = 1/14$ ($z = X^{1/14}$) and semiprime threshold $\beta_{\mathrm{cut}} = \frac{468}{1000}$, the logarithmic ratio $\frac{\beta_{\mathrm{cut}}}{1 - \beta_{\mathrm{cut}}} = \frac{468}{532} = \frac{117}{133} < 0.8797 < \frac{88}{100}$ certifies $q_1 \le q_2^{0.88}$ (and $q_1 \le q_2^{0.887}$ with slack for $m \ge X^{1 - \delta_m}$). Partitioning $[1/14, \beta_{\mathrm{cut}}]$ harmonically in $1/s$ aligns bin endpoints with the delay thresholds $s \in \{1, 2, 3, 4\}$ of $u_F$ and $u_f$.
 \item \textbf{51-row multi-mark rational Buchstab--Chen lower-bound table}: Instead of halting at 1-step Buchstab recursion, we decompose $0$-, $1$-, $2$-, and $3$-mark prime-factor configurations $(p_1, p_2, p_3)$ over the $14$ bins whenever the residual sifting scale $X^{1/2} / (p_1 \cdots p_k)$ exceeds the linear-sieve threshold, evaluating rational lower envelopes of $u_f$ and upper envelopes of $u_F$.
 \item \textbf{All-order Chen switching with rational quadratic B-spline envelopes}: Every remaining bad configuration ($m = q_1 q_2$ in $[\beta_{\mathrm{cut}}, 1/2]$ and high-multiplicity $\Omega(m) \ge 3$ configurations beyond the direct level-$1/2$ budget) is switched to sifting $N - m$ (for Goldbach) or $m - 2h$ (for shifted twin primes) for primality using the shifted Bombieri--Vinogradov theorem over bilinear factorizations $m = a \cdot b$ with $a \le X^{1/2 - \delta}$. The switched upper-sieve density is bounded by an audited rational quadratic B-spline envelope, leaving a strictly positive net rational margin $\ge \frac{28}{1000} > 0$.
 \end{itemize}
 
-\begin{theorem}[Unconditional $(1 + 1.88)$ Binary Goldbach, \texttt{UnconditionalPureBVGoldbachAndTwin188.lean}]\label{thm:bv-gb}
-Unconditionally (using only standard Lean~4 axioms and the classical Bombieri--Vinogradov theorem), there exist $c_{\mathrm{gb}} > 0$ and $N_0 \ge 6$ such that for every even integer $N \ge N_0$,
+\begin{theorem}[Unconditional $(1 + 1.88)$ Binary Goldbach]\label{thm:bv-gb}
+Unconditionally (using only standard Lean~4 axioms and the classical Bombieri--Vinogradov theorem in \lean{Unconditional\allowbreak PureBV\allowbreak Goldbach\allowbreak And\allowbreak Twin188.lean}), there exist $c_{\mathrm{gb}} > 0$ and $N_0 \ge 6$ such that for every even integer $N \ge N_0$ (\lean{unconditional\_\allowbreak binary\_\allowbreak goldbach\_\allowbreak one\_\allowbreak plus\_\allowbreak 188}),
 \[
-\#\Big\{p \in [2, N - 2] \;\Big|\; p \text{ prime},\; N - p \text{ prime or } N - p = q_1 q_2 \text{ with } q_1, q_2 \text{ prime and } q_1 \le q_2^{88/100}\Big\}
-\;\ge\; c_{\mathrm{gb}} \!\prod_{\substack{3 \le r \le N \\ r \text{ prime},\; r \mid N}}\! \frac{r - 1}{r - 2}\,\frac{N}{(\log N)^2}.
+\#\big\{p \in [2, N - 2] \;\big|\; p \text{ prime and } N - p \in \mathcal{P}_2(88/100)\big\}
+\;\ge\; c_{\mathrm{gb}}\,\mathfrak{S}_{\mathrm{odd}}(N)\,\frac{N}{(\log N)^2}.
 \]
-The same file proves the companion theorem \texttt{unconditional\_binary\_goldbach\_one\_plus\_1887} at exponent $887/1000$.
+The same module proves the companion theorem \lean{unconditional\_\allowbreak binary\_\allowbreak goldbach\_\allowbreak one\_\allowbreak plus\_\allowbreak 1887} at exponent $887/1000$.
 \end{theorem}
 
-\begin{theorem}[Unconditional $(1 - 1.88)$ Shifted Twin Primes, \texttt{UnconditionalPureBVGoldbachAndTwin188.lean}]\label{thm:bv-tw}
-Unconditionally, for every integer $h \ge 1$, there exist $c_{\mathrm{tw}} > 0$ and $X_0 \ge 16$ such that for every real $X \ge X_0$,
+\begin{theorem}[Unconditional $(1 - 1.88)$ Shifted Twin Primes]\label{thm:bv-tw}
+Unconditionally (\lean{unconditional\_\allowbreak shifted\_\allowbreak twin\_\allowbreak prime\_\allowbreak one\_\allowbreak minus\_\allowbreak 188}), for every integer $h \ge 1$, there exist $c_{\mathrm{tw}} > 0$ and $X_0 \ge 16$ such that for every real $X \ge X_0$,
 \[
-\#\Big\{p \in [2, \lfloor X \rfloor] \;\Big|\; p \text{ prime},\; p + 2h \text{ prime or } p + 2h = q_1 q_2 \text{ with } q_1, q_2 \text{ prime and } q_1 \le q_2^{88/100}\Big\}
+\#\big\{p \in [2, \lfloor X \rfloor] \;\big|\; p \text{ prime and } p + 2h \in \mathcal{P}_2(88/100)\big\}
 \;\ge\; c_{\mathrm{tw}} \!\prod_{\substack{3 \le r \le 2h \\ r \text{ prime},\; r \mid h}}\! \frac{r - 1}{r - 2}\,\frac{X}{(\log X)^2},
 \]
-together with the companion theorem \texttt{unconditional\_shifted\_twin\_prime\_one\_minus\_1887}. In particular, for every nonzero even shift $2h$, infinitely many primes $p$ satisfy $p + 2h = P_2(0.88)$.
+together with the companion theorem \lean{unconditional\_\allowbreak shifted\_\allowbreak twin\_\allowbreak prime\_\allowbreak one\_\allowbreak minus\_\allowbreak 1887}. In particular, for every nonzero even shift $2h$, infinitely many primes $p$ satisfy $p + 2h \in \mathcal{P}_2(0.88)$.
 \end{theorem}
 
 \section{Pure-Mathlib Five-Tier Multi-Mark Sieve Reduction}
 
-To decouple combinatorial Buchstab--Chen certificate verification from analytic dispersion inputs, the standalone pure-\texttt{Mathlib} module \texttt{UnconditionalAsymmetricGoldbachAndTwinReduction.lean} ($1{,}855$ lines, importing \emph{only} \texttt{Mathlib}) formalizes a general \texttt{TierSpec} data structure and executable boolean validator \texttt{auditTierSpec}. For each tier, \texttt{auditTierSpec} verifies inside Lean's kernel (\texttt{by decide}) bin monotonicity, $0/1/2/3$-mark partition completeness, distribution-domain membership (pure BV $1/2$, Fouvry--Grupp $4/7$, BFI $4/7$, Lichtman Proposition~6.6~\cite{Lichtman2023}, and Pascadi Theorem~3.10~\cite{Pascadi2025}), and strict rational margin positivity:
+To decouple combinatorial Buchstab--Chen certificate verification from analytic dispersion inputs, the standalone pure-\lean{Mathlib} module \lean{Unconditional\allowbreak Asymmetric\allowbreak Goldbach\allowbreak And\allowbreak Twin\allowbreak Reduction.lean} ($1{,}855$ lines, importing \emph{only} \lean{Mathlib}) formalizes a general \lean{TierSpec} data structure and executable boolean validator \lean{auditTierSpec}. For each tier, \lean{auditTierSpec} verifies inside Lean's kernel (\lean{by decide}) bin monotonicity, $0/1/2/3$-mark partition completeness, distribution-domain membership (pure BV $1/2$, Fouvry--Grupp $4/7$, BFI $4/7$, Lichtman Proposition~6.6~\cite{Lichtman2023}, and Pascadi Theorem~3.10~\cite{Pascadi2025}), and strict rational margin positivity (Table~\ref{tab:five-tiers}).
 
-\begin{table}[h]
+\begin{table}[!htbp]
 \centering
-\small
-\caption{Five kernel-audited (\texttt{decide}) multi-mark rational sieve tiers in \texttt{UnconditionalAsymmetricGoldbachAndTwinReduction.lean}.}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\caption{Five kernel-audited (\lean{decide}) multi-mark rational sieve tiers formalized in pure \lean{Mathlib}.}
 \label{tab:five-tiers}
-\begin{tabular}{@{}llllr@{}}
+\begin{tabularx}{\textwidth}{@{}llYlr@{}}
 \toprule
 Tier Spec Identifier & Problem & Distribution Domain & Kernel Audit Theorem & Certified $a$ \\
 \midrule
-\texttt{tier1GoldbachPureBV} & Goldbach & Pure BV ($1/2$) & \texttt{tier1\_kernel\_audited} & $1 + 1.887$ \\
-\texttt{tier2GoldbachFouvryWu} & Goldbach & Fouvry--Grupp + Wu & \texttt{tier2\_kernel\_audited} & $1 + 1.884$ \\
-\texttt{tier3GoldbachLichtmanWu} & Goldbach & Lichtman Prop.~6.6 + Wu & \texttt{tier3\_kernel\_audited} & $1 + 1.842$ \\
-\texttt{tier4TwinClassicalWu} & Shifted Twin & BFI $4/7$ + FG + Wu & \texttt{tier4\_kernel\_audited} & $1 - 1.743$ \\
-\texttt{tier5TwinPascadiWu} & Shifted Twin & Pascadi Thm.~3.10 + Wu & \texttt{tier5\_kernel\_audited} & $1 - 1.725$ \\
+\lean{tier1GoldbachPureBV} & Goldbach & Pure BV ($1/2$) & \lean{tier1\_kernel\_audited} & $1 + 1.887$ \\
+\lean{tier2GoldbachFouvryWu} & Goldbach & Fouvry--Grupp + Wu & \lean{tier2\_kernel\_audited} & $1 + 1.884$ \\
+\lean{tier3GoldbachLichtmanWu} & Goldbach & Lichtman Prop.~6.6 + Wu & \lean{tier3\_kernel\_audited} & $1 + 1.842$ \\
+\lean{tier4TwinClassicalWu} & Shifted Twin & BFI $4/7$ + FG + Wu & \lean{tier4\_kernel\_audited} & $1 - 1.743$ \\
+\lean{tier5TwinPascadiWu} & Shifted Twin & Pascadi Thm.~3.10 + Wu & \lean{tier5\_kernel\_audited} & $1 - 1.725$ \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table}
 
-The master combinatorial theorem \texttt{pointwise\_asymmetric\_multimark\_sieve\_bound} proves that for any finite candidate set \texttt{Cand} of rough integers satisfying \texttt{auditTierSpec S = true}, the cardinality of genuine $P_2(a - 1)$ survivors is bounded below pointwise by the weighted direct-table sifted sum minus the switched bad-configuration sum and the squarefree/small-norm boundary terms. Tier~1 is discharged unconditionally end-to-end in Section~4 (sharpened to $1 \pm 1.88$), while Tiers~2--5 provide verified combinatorial reductions awaiting future Lean~4 formalizations of Kloosterman/automorphic dispersion estimates.
+The master combinatorial theorem \lean{pointwise\_\allowbreak asymmetric\_\allowbreak multimark\_\allowbreak sieve\_\allowbreak bound} proves that for any finite candidate set \lean{Cand} of rough integers satisfying \lean{auditTierSpec S = true}, the cardinality of genuine $\mathcal{P}_2(a - 1)$ survivors is bounded below pointwise by the weighted direct-table sifted sum minus the switched bad-configuration sum and the squarefree/small-norm boundary terms. Tier~1 is discharged unconditionally end-to-end in Section~4 (sharpened to $1 \pm 1.88$), while Tiers~2--5 provide verified combinatorial reductions awaiting future Lean~4 formalizations of Kloosterman/automorphic dispersion estimates.
 
 \section{Formal Verification, Axiom Audit, and Reproducibility}
 
-All Lean~4 proofs are archived in the self-contained repository:
+All Lean~4 proofs are permanently archived on GitHub and CERN Zenodo:
 \begin{center}
-\url{https://github.com/muxkin/goldbach-asymmetric-eh-bv188-lean4}
+\url{https://github.com/muxkin/goldbach-asymmetric-eh-bv188-lean4}\\[2pt]
+\href{https://doi.org/10.5281/zenodo.25094150}{\lean{https://doi.org/10.5281/zenodo.25094150}}
 \end{center}
-pinned to \texttt{leanprover/lean4:v4.36.0} and \texttt{mathlib4} commit \texttt{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}.
+pinned to \lean{leanprover/lean4:v4.36.0} and \lean{mathlib4} commit \nolinkurl{fc4f59e577feb1a4956671bc04ac18aaaf8cd842}.
 
-\begin{table}[h]
+\begin{table}[!htbp]
 \centering
-\small
-\caption{Summary of newly authored Lean~4.36.0 modules under \texttt{GoldbachAsymmetric/}.}
+\footnotesize
+\setlength{\tabcolsep}{4.5pt}
+\caption{Summary of newly authored Lean~4.36.0 modules under \lean{GoldbachAsymmetric/}.}
 \label{tab:modules}
-\begin{tabular}{@{}lrrl@{}}
+\begin{tabularx}{\textwidth}{@{}lrrY@{}}
 \toprule
-Module (\texttt{GoldbachAsymmetric/}) & Lines & \texttt{sorry} & Audited Headline Theorems \\
+Module (\lean{GoldbachAsymmetric/}) & Lines & \lean{sorry} & Audited Headline Theorems \\
 \midrule
-\texttt{DickmanBuchstabExactDuality.lean} & $626$ & $0$ & $5$ (\texttt{dickmanRho\_*}, cancellation) \\
-\texttt{ElliottHalberstamGoldbachAndTwinOnePlusEps.lean} & $4{,}248$ & $0$ & $4$ ($\mathrm{EH} \Rightarrow 1 \pm (1 + \varepsilon)$, asymptotic \& existential) \\
-\texttt{UnconditionalPureBVGoldbachAndTwin188.lean} & $8{,}537$ & $0$ & $4$ (pure BV $\Rightarrow 1 \pm 1.88$, $1 \pm 1.887$) \\
-\texttt{UnconditionalAsymmetricGoldbachAndTwinReduction.lean} & $1{,}855$ & $0$ & $11$ (5 kernel tier audits + pointwise \& asymptotic) \\
+\lean{DickmanBuchstabExactDuality.lean} & $626$ & $0$ & $5$ (\lean{dickmanRho\_*}, 3-term cancellation) \\
+\lean{ElliottHalberstamGoldbachAndTwinOnePlusEps.lean} & $4{,}248$ & $0$ & $4$ ($\mathrm{EH} \Rightarrow 1 \pm (1 + \varepsilon)$, asymptotic \& existential) \\
+\lean{UnconditionalPureBVGoldbachAndTwin188.lean} & $8{,}537$ & $0$ & $4$ (pure BV $\Rightarrow 1 \pm 1.88$ and $1 \pm 1.887$) \\
+\lean{UnconditionalAsymmetricGoldbachAndTwinReduction.lean} & $1{,}855$ & $0$ & $11$ ($5$ kernel tier audits + pointwise \& asymptotic) \\
 \midrule
-\textbf{Total newly authored formalization} & $\mathbf{15{,}266}$ & $\mathbf{0}$ & $\mathbf{24}$ \textbf{theorems (\{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\})} \\
+\textbf{Total newly authored formalization} & $\mathbf{15{,}266}$ & $\mathbf{0}$ & $\mathbf{24}$ \textbf{theorems (\{\lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}\})} \\
 \bottomrule
-\end{tabular}
+\end{tabularx}
 \end{table}
 
-\paragraph{Soundness guarantees.}
-\begin{enumerate}
-\item \textbf{Zero \texttt{sorry}, zero custom axioms, zero \texttt{native\_decide}}: Every finite rational certificate is verified inside Lean's kernel reduction engine via \texttt{decide} (never \texttt{Lean.ofReduceBool} / \texttt{native\_decide}). Running \texttt{python3 scripts/verify\_axioms.py} invokes \texttt{\#print axioms} across all $24$ headline theorems in \texttt{GoldbachAsymmetric/AxiomAudit.lean} and verifies that each depends exclusively on a subset of \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}.
-\item \textbf{External kernel replay (\texttt{leck~0.3.7})}: Multi-file packages split to $\le 91.4\;\mathrm{KiB}$ per file for all four main theorems (\texttt{eh\_implies\_goldbach\_one\_plus\_one\_plus\_eps}, \texttt{eh\_implies\_shifted\_twin\_prime\_one\_minus\_one\_plus\_eps}, \texttt{unconditional\_binary\_goldbach\_one\_plus\_188}, and \texttt{unconditional\_shifted\_twin\_prime\_one\_minus\_188}) have additionally been replayed from scratch through the external Lean kernel checker \texttt{leck~0.3.7} against pure-\texttt{Mathlib} frozen target statements, returning \texttt{ACCEPTED} with zero forbidden axioms.
+\subsection*{Soundness Guarantees}
+\begin{enumerate}[topsep=3pt,itemsep=2pt]
+\item \textbf{Zero \lean{sorry}, zero custom axioms, zero \lean{native\_decide}}: Every finite rational certificate is verified inside Lean's kernel reduction engine via \lean{decide} (never \lean{Lean.ofReduceBool} / \lean{native\_\allowbreak decide}). Running \lean{python3 scripts/verify\_\allowbreak axioms.py} invokes \lean{\#print axioms} across all $24$ headline theorems in \lean{GoldbachAsymmetric/AxiomAudit.lean} and verifies that each depends exclusively on a subset of \{\lean{propext}, \lean{Classical.choice}, \lean{Quot.sound}\}.
+\item \textbf{External kernel replay (\lean{leck~0.3.7} and \lean{leanchecker})}: Multi-file packages split to $\le 91.4\;\mathrm{KiB}$ per file for all four main theorems (listed in Table~\ref{tab:modules} under the conditional $\mathrm{EH}$ and unconditional pure-BV rows) have additionally been replayed from scratch through the external Lean kernel checker \lean{leck~0.3.7} against pure-\lean{Mathlib} frozen target statements, returning \lean{ACCEPTED} with zero forbidden axioms. The pure-\lean{Mathlib} reusable kits (\lean{Dickman\allowbreak Buchstab\allowbreak Duality\allowbreak Kit} and \lean{Asymmetric\allowbreak MultiMark\allowbreak Sieve\allowbreak Kit}, $437$ constants) have also been kernel-replayed via \lean{leanchecker} and contributed upstream to \lean{goldbach-grh-circle-toolkit} (PR~\#543).
 \item \textbf{Three-command standalone reproduction}:
 \begin{lstlisting}
 lake exe cache get
@@ -334,11 +357,14 @@ python3 scripts/verify_axioms.py
 \end{lstlisting}
 \end{enumerate}
 
-\paragraph{Acknowledgments.}
-Foundational Lean~4 formalizations of the BJS explicit linear sieve, shifted-prime Bombieri--Vinogradov theorem, and base \texttt{Chen1973} / \texttt{ChenProgressionsNThirtieth} infrastructure ($58$ support modules under \texttt{Conjectures/Goldbach/}) are vendored under the Apache-2.0 license from the Open Conjecture Formalization Platform repository \texttt{CGandGameEngineLearner/goldbach-proofs} (commit \texttt{081638175f}); full provenance is documented in \texttt{ATTRIBUTION.md}. Proof engineering was assisted by Antigravity and verified deterministically by the Lean~4.36.0 kernel.
+\subsection*{Acknowledgments}
+Foundational Lean~4 formalizations of the BJS explicit linear sieve, shifted-prime Bombieri--Vinogradov theorem, and base \lean{Chen1973} / \lean{Chen\allowbreak Progressions\allowbreak NThirtieth} infrastructure ($58$ support modules under \lean{Conjectures/Goldbach/}) are vendored under the Apache-2.0 license from the Open Conjecture Formalization Platform repository \lean{CGandGameEngineLearner/\allowbreak goldbach-proofs} (commit \lean{081638175f}); full provenance is documented in \lean{ATTRIBUTION.md}. Proof engineering was assisted by Antigravity and verified deterministically by the Lean~4.36.0 kernel.
 
-\begin{thebibliography}{99}
+\begingroup
 \small
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}
+\setlength{\parskip}{0pt}
 
 \bibitem{BFI1986}
 E.~Bombieri, J.~B.~Friedlander, and H.~Iwaniec,
@@ -396,5 +422,6 @@ H.~Zhu,
 preprint, December 2026.
 
 \end{thebibliography}
+\endgroup
 
 \end{document}

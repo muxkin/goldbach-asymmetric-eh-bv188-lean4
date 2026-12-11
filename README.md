@@ -3,6 +3,7 @@
 [![Lean 4.36.0](https://img.shields.io/badge/Lean-v4.36.0-blue)](./lean-toolchain)
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache_2.0-green.svg)](./LICENSE)
 [![Verify Proofs](https://github.com/muxkin/goldbach-asymmetric-eh-bv188-lean4/actions/workflows/verify.yml/badge.svg)](https://github.com/muxkin/goldbach-asymmetric-eh-bv188-lean4/actions/workflows/verify.yml)
+[![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.25094150.svg)](https://doi.org/10.5281/zenodo.25094150)
 
 This repository provides a **self-contained, zero-`sorry`, standard-axioms-only Lean 4.36.0 (`Mathlib` `fc4f59e5`) formalization** of three new results in multiplicative sieve theory towards **Goldbach's Conjecture ($1+1$)** and the **Shifted Twin-Prime Conjecture ($p + 2h = q$)**, accompanied by a self-contained manuscript in [`paper/`](./paper/).
 
